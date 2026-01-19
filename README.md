@@ -232,6 +232,78 @@ Si ejecutaste el seed, puedes usar:
 
 ## 🗄️ Modelo de Datos
 
+### Diagrama Entidad-Relación
+
+```mermaid
+erDiagram
+    USERS ||--o| STUDENT_PROFILES : "tiene"
+    USERS ||--o| COMPANY_PROFILES : "tiene"
+    COMPANY_PROFILES ||--o{ JOBS : "publica"
+    JOBS ||--o{ APPLICATIONS : "recibe"
+    STUDENT_PROFILES ||--o{ APPLICATIONS : "crea"
+    STUDENT_PROFILES }o--o{ SKILLS : "tiene"
+    JOBS }o--o{ SKILLS : "requiere"
+
+    USERS {
+        int id PK
+        string email UK
+        string password_hash
+        enum role
+        timestamp created_at
+    }
+
+    STUDENT_PROFILES {
+        int id PK
+        int user_id FK
+        string first_name
+        string last_name
+        string university
+        string career
+        text bio
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    COMPANY_PROFILES {
+        int id PK
+        int user_id FK
+        string company_name
+        text description
+        string location
+        string website
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    SKILLS {
+        int id PK
+        string name UK
+        timestamp created_at
+    }
+
+    JOBS {
+        int id PK
+        int company_profile_id FK
+        string title
+        text description
+        enum job_type
+        string location
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    APPLICATIONS {
+        int id PK
+        int job_id FK
+        int student_profile_id FK
+        enum status
+        int match_percentage
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
 ### Tablas Principales
 
 - **users**: Usuarios (email, password, role)
@@ -243,6 +315,15 @@ Si ejecutaste el seed, puedes usar:
 - **job_skills**: Relación N:N vacante-habilidades
 - **applications**: Postulaciones (con match_percentage)
 - **session**: Sesiones de usuario
+
+### Relaciones Clave
+
+- Un **usuario** puede ser **estudiante** o **empresa** (1:1)
+- Una **empresa** publica muchas **vacantes** (1:N)
+- Un **estudiante** aplica a muchas **vacantes** (N:M a través de applications)
+- Los **estudiantes** tienen muchas **skills** (N:M)
+- Las **vacantes** requieren muchas **skills** (N:M)
+- El **matching** se calcula como: `(skills coincidentes / skills requeridas) × 100`
 
 ## 🧪 Comandos Útiles
 
