@@ -1,0 +1,58 @@
+<h2 class="mb-4">Explorar Vacantes</h2>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <form method="GET" action="/student/jobs" class="row g-3">
+      <div class="col-md-4">
+        <input type="text" class="form-control" name="search" placeholder="Buscar por título..." value="<%= filters.search || '' %>">
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="type">
+          <option value="">Todos los tipos</option>
+          <option value="pasantia" <%= filters.type === 'pasantia' ? 'selected' : '' %>>Pasantía</option>
+          <option value="tiempo_completo" <%= filters.type === 'tiempo_completo' ? 'selected' : '' %>>Tiempo Completo</option>
+          <option value="medio_tiempo" <%= filters.type === 'medio_tiempo' ? 'selected' : '' %>>Medio Tiempo</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <input type="text" class="form-control" name="location" placeholder="Ubicación" value="<%= filters.location || '' %>">
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<% if (jobs.length === 0) { %>
+  <div class="alert alert-info">No se encontraron vacantes con los filtros seleccionados.</div>
+<% } else { %>
+  <div class="row">
+    <% jobs.forEach(job => { %>
+      <div class="col-md-6 mb-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><%= job.title %></h5>
+            <h6 class="card-subtitle mb-2 text-muted"><%= job.company_name %></h6>
+            <p class="mb-1">
+              <i class="bi bi-geo-alt"></i> <%= job.location || 'No especificado' %>
+              <span class="ms-3">
+                <% if (job.job_type === 'pasantia') { %>
+                  <span class="badge bg-info">Pasantía</span>
+                <% } else if (job.job_type === 'tiempo_completo') { %>
+                  <span class="badge bg-success">Tiempo Completo</span>
+                <% } else { %>
+                  <span class="badge bg-warning">Medio Tiempo</span>
+                <% } %>
+              </span>
+            </p>
+            <p class="text-muted small">
+              <i class="bi bi-list-stars"></i> <%= job.skills_count %> habilidades requeridas
+            </p>
+            <a href="/student/jobs/<%= job.id %>" class="btn btn-outline-primary btn-sm">Ver Detalle</a>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } %>

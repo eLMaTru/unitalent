@@ -1,0 +1,66 @@
+<h2 class="mb-4">Dashboard - Estudiante</h2>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Bienvenido, <%= profile.first_name %> <%= profile.last_name %></h5>
+        <p class="text-muted">
+          <% if (profile.university) { %><%= profile.university %><% } %>
+          <% if (profile.career) { %> - <%= profile.career %><% } %>
+        </p>
+        <a href="/student/profile" class="btn btn-outline-primary btn-sm">Editar Perfil</a>
+      </div>
+    </div>
+
+    <h5>Mis Aplicaciones Recientes</h5>
+    <% if (applications.length === 0) { %>
+      <div class="alert alert-info">
+        No has aplicado a ninguna vacante aún. <a href="/student/jobs">Explorar vacantes</a>
+      </div>
+    <% } else { %>
+      <div class="list-group">
+        <% applications.forEach(app => { %>
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="mb-1"><%= app.job_title %></h6>
+                <small class="text-muted"><%= app.company_name %></small>
+              </div>
+              <div class="text-end">
+                <% if (app.status === 'recibida') { %>
+                  <span class="badge bg-secondary">Recibida</span>
+                <% } else if (app.status === 'en_revision') { %>
+                  <span class="badge bg-info">En Revisión</span>
+                <% } else if (app.status === 'aceptado') { %>
+                  <span class="badge bg-success">Aceptado</span>
+                <% } else { %>
+                  <span class="badge bg-danger">Rechazado</span>
+                <% } %>
+                <% if (app.match_percentage) { %>
+                  <small class="d-block text-muted mt-1">Match: <%= Math.round(app.match_percentage) %>%</small>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+      <a href="/student/applications" class="btn btn-link">Ver todas mis aplicaciones</a>
+    <% } %>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card bg-primary text-white mb-3">
+      <div class="card-body text-center">
+        <h3><%= applications.length %></h3>
+        <p class="mb-0">Aplicaciones Totales</p>
+      </div>
+    </div>
+    <a href="/student/jobs" class="btn btn-success w-100 mb-2">
+      <i class="bi bi-search"></i> Explorar Vacantes
+    </a>
+    <a href="/student/applications" class="btn btn-outline-secondary w-100">
+      <i class="bi bi-list-check"></i> Ver Mis Aplicaciones
+    </a>
+  </div>
+</div>

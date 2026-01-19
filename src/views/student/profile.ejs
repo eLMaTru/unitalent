@@ -1,0 +1,76 @@
+<h2 class="mb-4">Mi Perfil</h2>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Información Personal</h5>
+        <form method="POST" action="/student/profile/update">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" name="first_name" value="<%= profile.first_name %>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Apellido</label>
+              <input type="text" class="form-control" name="last_name" value="<%= profile.last_name %>" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Universidad</label>
+            <input type="text" class="form-control" name="university" value="<%= profile.university || '' %>" placeholder="Ej: UASD, PUCMM, INTEC">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Carrera</label>
+            <input type="text" class="form-control" name="career" value="<%= profile.career || '' %>" placeholder="Ej: Ingeniería de Software">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Resumen / Bio</label>
+            <textarea class="form-control" name="bio" rows="3"><%= profile.bio || '' %></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Mis Habilidades</h5>
+
+        <% if (mySkills.length > 0) { %>
+          <div class="mb-3">
+            <% mySkills.forEach(skill => { %>
+              <form method="POST" action="/student/skills/remove/<%= skill.id %>" class="d-inline">
+                <span class="badge bg-primary skill-badge">
+                  <%= skill.name %>
+                  <button type="submit" class="btn-close btn-close-white ms-1" style="font-size: 0.6rem;" aria-label="Remove"></button>
+                </span>
+              </form>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <p class="text-muted">No has agregado habilidades aún.</p>
+        <% } %>
+
+        <hr>
+
+        <h6>Agregar Habilidad</h6>
+        <form method="POST" action="/student/skills/add">
+          <div class="input-group mb-2">
+            <select class="form-select" name="skill_id" required>
+              <option value="">Seleccionar...</option>
+              <% allSkills.forEach(skill => { %>
+                <% if (!mySkills.find(s => s.id === skill.id)) { %>
+                  <option value="<%= skill.id %>"><%= skill.name %></option>
+                <% } %>
+              <% }); %>
+            </select>
+            <button class="btn btn-success" type="submit">+</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

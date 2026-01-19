@@ -1,0 +1,83 @@
+<h2 class="mb-4">Dashboard - Empresa</h2>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card text-center bg-primary text-white">
+      <div class="card-body">
+        <h3><%= stats.total_jobs || 0 %></h3>
+        <p class="mb-0">Vacantes Totales</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center bg-success text-white">
+      <div class="card-body">
+        <h3><%= stats.active_jobs || 0 %></h3>
+        <p class="mb-0">Vacantes Activas</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card text-center bg-info text-white">
+      <div class="card-body">
+        <h3><%= stats.total_applications || 0 %></h3>
+        <p class="mb-0">Postulantes</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Bienvenido, <%= profile.company_name %></h5>
+        <% if (profile.description) { %>
+          <p class="text-muted"><%= profile.description.substring(0, 150) %>...</p>
+        <% } %>
+        <a href="/company/profile" class="btn btn-outline-primary btn-sm">Editar Perfil</a>
+      </div>
+    </div>
+
+    <h5>Mis Vacantes Recientes</h5>
+    <% if (jobs.length === 0) { %>
+      <div class="alert alert-info">
+        No has publicado vacantes aún. <a href="/company/jobs/new">Publicar vacante</a>
+      </div>
+    <% } else { %>
+      <div class="list-group">
+        <% jobs.forEach(job => { %>
+          <div class="list-group-item">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="mb-1"><%= job.title %></h6>
+                <small class="text-muted">
+                  <%= job.location || 'Ubicación no especificada' %> •
+                  <%= job.applications_count %> postulantes
+                </small>
+              </div>
+              <div>
+                <% if (job.is_active) { %>
+                  <span class="badge bg-success">Activa</span>
+                <% } else { %>
+                  <span class="badge bg-secondary">Cerrada</span>
+                <% } %>
+                <a href="/company/jobs/<%= job.id %>/applicants" class="btn btn-sm btn-outline-primary ms-2">Ver Postulantes</a>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+      <a href="/company/jobs" class="btn btn-link">Ver todas mis vacantes</a>
+    <% } %>
+  </div>
+
+  <div class="col-md-4">
+    <a href="/company/jobs/new" class="btn btn-success w-100 mb-2 btn-lg">
+      <i class="bi bi-plus-circle"></i> Publicar Nueva Vacante
+    </a>
+    <a href="/company/jobs" class="btn btn-outline-secondary w-100">
+      <i class="bi bi-list"></i> Ver Mis Vacantes
+    </a>
+  </div>
+</div>

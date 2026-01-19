@@ -1,0 +1,86 @@
+<div class="row">
+  <div class="col-md-8">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h3 class="card-title"><%= job.title %></h3>
+        <h5 class="text-muted mb-3"><%= job.company_name %></h5>
+
+        <p class="mb-2">
+          <i class="bi bi-geo-alt"></i> <%= job.location || 'Ubicación no especificada' %>
+        </p>
+        <p class="mb-3">
+          <% if (job.job_type === 'pasantia') { %>
+            <span class="badge bg-info">Pasantía</span>
+          <% } else if (job.job_type === 'tiempo_completo') { %>
+            <span class="badge bg-success">Tiempo Completo</span>
+          <% } else { %>
+            <span class="badge bg-warning">Medio Tiempo</span>
+          <% } %>
+        </p>
+
+        <hr>
+
+        <h5>Descripción</h5>
+        <p style="white-space: pre-line;"><%= job.description %></p>
+
+        <hr>
+
+        <h5>Habilidades Requeridas</h5>
+        <div class="mb-3">
+          <% requiredSkills.forEach(skill => { %>
+            <% const matched = matchedSkills.find(s => s.id === skill.id); %>
+            <span class="badge <%= matched ? 'bg-success' : 'bg-secondary' %> skill-badge">
+              <%= matched ? '✓' : '' %> <%= skill.name %>
+            </span>
+          <% }); %>
+        </div>
+
+        <% if (job.company_description) { %>
+          <hr>
+          <h6>Sobre la Empresa</h6>
+          <p class="text-muted"><%= job.company_description %></p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body text-center">
+        <h6 class="text-muted">Compatibilidad</h6>
+        <div class="match-badge <%= matchPercentage >= 70 ? 'text-success' : matchPercentage >= 40 ? 'text-warning' : 'text-danger' %>">
+          <%= matchPercentage %>%
+        </div>
+        <p class="small text-muted mt-2">
+          Coincides en <%= matchedSkills.length %> de <%= requiredSkills.length %> habilidades
+        </p>
+      </div>
+    </div>
+
+    <% if (hasApplied) { %>
+      <div class="alert alert-info">
+        <i class="bi bi-check-circle"></i> Ya aplicaste a esta vacante
+        <br>
+        <small>Estado:
+          <% if (application.status === 'recibida') { %>
+            <strong>Recibida</strong>
+          <% } else if (application.status === 'en_revision') { %>
+            <strong>En Revisión</strong>
+          <% } else if (application.status === 'aceptado') { %>
+            <strong class="text-success">Aceptado</strong>
+          <% } else { %>
+            <strong class="text-danger">Rechazado</strong>
+          <% } %>
+        </small>
+      </div>
+    <% } else { %>
+      <form method="POST" action="/student/jobs/<%= job.id %>/apply">
+        <button type="submit" class="btn btn-primary w-100 btn-lg">
+          <i class="bi bi-send"></i> Aplicar a esta Vacante
+        </button>
+      </form>
+    <% } %>
+
+    <a href="/student/jobs" class="btn btn-outline-secondary w-100 mt-2">Volver a Vacantes</a>
+  </div>
+</div>

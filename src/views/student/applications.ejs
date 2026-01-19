@@ -1,0 +1,67 @@
+<h2 class="mb-4">Mis Postulaciones</h2>
+
+<% if (applications.length === 0) { %>
+  <div class="alert alert-info">
+    No tienes postulaciones aún. <a href="/student/jobs">Explorar vacantes</a>
+  </div>
+<% } else { %>
+  <div class="card">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Vacante</th>
+              <th>Empresa</th>
+              <th>Tipo</th>
+              <th>Match</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% applications.forEach(app => { %>
+              <tr>
+                <td>
+                  <strong><%= app.job_title %></strong><br>
+                  <small class="text-muted"><%= app.location || 'Ubicación no especificada' %></small>
+                </td>
+                <td><%= app.company_name %></td>
+                <td>
+                  <% if (app.job_type === 'pasantia') { %>
+                    <span class="badge bg-info">Pasantía</span>
+                  <% } else if (app.job_type === 'tiempo_completo') { %>
+                    <span class="badge bg-success">T. Completo</span>
+                  <% } else { %>
+                    <span class="badge bg-warning">M. Tiempo</span>
+                  <% } %>
+                </td>
+                <td>
+                  <% if (app.match_percentage) { %>
+                    <span class="<%= app.match_percentage >= 70 ? 'text-success' : app.match_percentage >= 40 ? 'text-warning' : 'text-muted' %>">
+                      <%= Math.round(app.match_percentage) %>%
+                    </span>
+                  <% } else { %>
+                    -
+                  <% } %>
+                </td>
+                <td>
+                  <% if (app.status === 'recibida') { %>
+                    <span class="badge bg-secondary">Recibida</span>
+                  <% } else if (app.status === 'en_revision') { %>
+                    <span class="badge bg-info">En Revisión</span>
+                  <% } else if (app.status === 'aceptado') { %>
+                    <span class="badge bg-success">Aceptado</span>
+                  <% } else { %>
+                    <span class="badge bg-danger">Rechazado</span>
+                  <% } %>
+                </td>
+                <td><small><%= new Date(app.created_at).toLocaleDateString() %></small></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<% } %>

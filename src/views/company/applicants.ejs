@@ -1,0 +1,67 @@
+<h2 class="mb-3"><%= job.title %></h2>
+<p class="text-muted mb-4">Postulantes para esta vacante</p>
+
+<a href="/company/jobs" class="btn btn-outline-secondary mb-4">
+  <i class="bi bi-arrow-left"></i> Volver a Mis Vacantes
+</a>
+
+<% if (applications.length === 0) { %>
+  <div class="alert alert-info">
+    Aún no hay postulantes para esta vacante.
+  </div>
+<% } else { %>
+  <div class="row">
+    <% applications.forEach(app => { %>
+      <div class="col-md-12 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <h5 class="mb-1"><%= app.first_name %> <%= app.last_name %></h5>
+                <p class="text-muted mb-2">
+                  <% if (app.university) { %>
+                    <i class="bi bi-mortarboard"></i> <%= app.university %>
+                  <% } %>
+                  <% if (app.career) { %>
+                    • <%= app.career %>
+                  <% } %>
+                </p>
+                <% if (app.bio) { %>
+                  <p class="small text-muted"><%= app.bio.substring(0, 100) %>...</p>
+                <% } %>
+                <p class="small">
+                  <i class="bi bi-list-stars"></i> <%= app.skills_count %> habilidades
+                </p>
+              </div>
+
+              <div class="col-md-2 text-center">
+                <div class="match-badge <%= app.match_percentage >= 70 ? 'text-success' : app.match_percentage >= 40 ? 'text-warning' : 'text-muted' %>">
+                  <%= Math.round(app.match_percentage || 0) %>%
+                </div>
+                <small class="text-muted">Match</small>
+              </div>
+
+              <div class="col-md-4">
+                <form method="POST" action="/company/applications/<%= app.id %>/status" class="mb-2">
+                  <div class="input-group">
+                    <select class="form-select form-select-sm" name="status">
+                      <option value="recibida" <%= app.status === 'recibida' ? 'selected' : '' %>>Recibida</option>
+                      <option value="en_revision" <%= app.status === 'en_revision' ? 'selected' : '' %>>En Revisión</option>
+                      <option value="aceptado" <%= app.status === 'aceptado' ? 'selected' : '' %>>Aceptado</option>
+                      <option value="rechazado" <%= app.status === 'rechazado' ? 'selected' : '' %>>Rechazado</option>
+                    </select>
+                    <button class="btn btn-sm btn-primary" type="submit">Actualizar</button>
+                  </div>
+                </form>
+
+                <a href="/company/applications/<%= app.id %>/student" class="btn btn-sm btn-outline-info w-100">
+                  <i class="bi bi-person"></i> Ver Perfil Completo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+<% } %>

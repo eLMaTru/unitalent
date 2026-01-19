@@ -1,0 +1,73 @@
+<h2 class="mb-4"><%= job ? 'Editar' : 'Publicar' %> Vacante</h2>
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <form method="POST" action="<%= job ? `/company/jobs/${job.id}/update` : '/company/jobs/create' %>">
+          <div class="mb-3">
+            <label class="form-label">Título de la Vacante *</label>
+            <input type="text" class="form-control" name="title" value="<%= job ? job.title : '' %>" required placeholder="Ej: Desarrollador Frontend Junior">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Descripción *</label>
+            <textarea class="form-control" name="description" rows="6" required placeholder="Describe la posición, responsabilidades, requisitos..."><%= job ? job.description : '' %></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Tipo de Empleo *</label>
+              <select class="form-select" name="job_type" required>
+                <option value="">Seleccionar...</option>
+                <option value="pasantia" <%= job && job.job_type === 'pasantia' ? 'selected' : '' %>>Pasantía</option>
+                <option value="tiempo_completo" <%= job && job.job_type === 'tiempo_completo' ? 'selected' : '' %>>Tiempo Completo</option>
+                <option value="medio_tiempo" <%= job && job.job_type === 'medio_tiempo' ? 'selected' : '' %>>Medio Tiempo</option>
+              </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Ubicación</label>
+              <input type="text" class="form-control" name="location" value="<%= job ? (job.location || '') : '' %>" placeholder="Ej: Santo Domingo, RD">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Habilidades Requeridas *</label>
+            <small class="text-muted d-block mb-2">Selecciona las habilidades que buscas en los candidatos</small>
+
+            <div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+              <div class="row">
+                <% allSkills.forEach((skill, index) => { %>
+                  <div class="col-md-6 mb-2">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" name="skills" value="<%= skill.id %>" id="skill<%= skill.id %>"
+                        <%= selectedSkills.includes(skill.id) ? 'checked' : '' %>>
+                      <label class="form-check-label" for="skill<%= skill.id %>">
+                        <%= skill.name %>
+                      </label>
+                    </div>
+                  </div>
+                <% }); %>
+              </div>
+            </div>
+          </div>
+
+          <% if (job) { %>
+            <div class="mb-3">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="is_active" name="is_active" <%= job.is_active ? 'checked' : '' %>>
+                <label class="form-check-label" for="is_active">Vacante activa</label>
+              </div>
+            </div>
+          <% } %>
+
+          <button type="submit" class="btn btn-primary">
+            <%= job ? 'Actualizar' : 'Publicar' %> Vacante
+          </button>
+          <a href="/company/jobs" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
